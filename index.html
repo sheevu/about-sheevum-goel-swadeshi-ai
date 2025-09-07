@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheevum Goel - Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        .header-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+            color: white;
+            padding: 40px;
+            position: relative;
+        }
+        .header-section h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        .header-section .subtitle {
+            font-size: 1.25rem;
+            font-weight: 500;
+            opacity: 0.9;
+            color: #dbeafe;
+        }
+        .contact-info a {
+            transition: color 0.3s;
+        }
+        .contact-info a:hover {
+            color: #ffffff;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title i {
+            margin-right: 12px;
+            color: #3b82f6;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid #e5e7eb;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            background-color: #3b82f6;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+        .competency-item {
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .competency-item:hover {
+             background-color: #dbeafe;
+             transform: translateY(-2px);
+             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .impact-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+        }
+        .impact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .impact-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            line-height: 1.2;
+        }
+        .impact-text {
+            color: #4b5563;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+        .footer-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #1e3a8a 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        .footer-quote {
+            font-size: 1.25rem;
+            font-weight: 600;
+            font-style: italic;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 24px;
+        }
+        .footer-link-card {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 6px;
+            font-size: 0.9rem;
+        }
+        .footer-link-card:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 0;
+            }
+            .header-section {
+                padding: 30px;
+                text-align: center;
+            }
+            .header-section h1 {
+                font-size: 2.25rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .main-content {
+                padding: 20px !important;
+            }
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header-section">
+            <h1 class="text-white">SHEEVUM GOEL</h1>
+            <p class="subtitle mt-2">🏆 Brand'e'preneur | AI & No-Code Revolutionary | Empowering India's MSMEs</p>
+            <div class="contact-info flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm">
+                <a href="#" class="flex items-center gap-2">
+                    <i class="fas fa-map-marker-alt"></i> Lucknow, India
+                </a>
+                <a href="mailto:sheevum.goel@gmail.com" class="flex items-center gap-2">
+                    <i class="fas fa-envelope"></i> sheevum.goel@gmail.com
+                </a>
+                <a href="tel:+917838065341" class="flex items-center gap-2">
+                    <i class="fas fa-phone"></i> +91 7838065341
+                </a>
+                <a href="https://linkedin.com/in/sheevumgoel" target="_blank" class="flex items-center gap-2">
+                    <i class="fab fa-linkedin"></i> linkedin.com/in/sheevumgoel
+                </a>
+                <a href="https://simple.bio/sheevumgoel" target="_blank" class="flex items-center gap-2">
+                    <i class="fas fa-globe"></i> simple.bio/sheevumgoel
+                </a>
+            </div>
+        </header>
+
+        <main class="main-content p-10">
+            <!-- Executive Summary -->
+            <section>
+                <h2 class="section-title"><i class="fas fa-user-tie"></i> Executive Summary</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Visionary **Brand'e'preneur** and serial entrepreneur with 10+ years of ground-up experience scaling ventures across FMCG, D2C, and AI. A revolutionary leader on a mission to empower India's MSMEs through accessible **No-Code tools and AI-driven automation**. Proven architect of profitable growth, having empowered over **500,000 retailers** and driven multi-crore revenue streams. Recognized for a unique "hustler DNA" that blends strategic sales leadership with innovative, scrappy marketing—like turning a simple Google listing into major corporate accounts with Hotel Taj and Hyatt. Passionately building for a self-reliant India (**Akhand Bharat**), turning startup chaos into market dominance.
+                </p>
+            </section>
+
+            <!-- Core Competencies -->
+            <section class="mt-8">
+                <h2 class="section-title"><i class="fas fa-star"></i> Core Competencies</h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="competency-item"><i class="fas fa-rocket"></i> Sales & GTM Leadership</span>
+                    <span class="competency-item"><i class="fas fa-lightbulb"></i> Brand Building & Storytelling</span>
+                    <span class="competency-item"><i class="fas fa-cogs"></i> Generative AI & No-Code Automation</span>
+                    <span class="competency-item"><i class="fas fa-store"></i> MSME Growth Strategy</span>
+                    <span class="competency-item"><i class="fas fa-users-gear"></i> Team Building & Mentoring</span>
+                    <span class="competency-item"><i class="fas fa-chart-pie"></i> Data-Driven Business Intelligence</span>
+                </div>
+            </section>
+
+            <!-- Professional Experience -->
+            <section class="mt-8">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Professional Experience</h2>
+                <div class="space-y-8">
+                    <div class="timeline-item">
+                        <h3 class="font-bold text-lg text-gray-800">Founder & CEO | Sudarshan AI Labs</h3>
+                        <p class="text-sm text-gray-500 font-medium">Lucknow | 2023–Present</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-600 space-y-1">
+                            <li>Leading the **"₹89 Digital Revolution"**, a mission to empower millions of micro & offline businesses with affordable AI-enabled digital storefronts.</li>
+                            <li>Architecting a suite of No-Code AI tools, including Hindi CRM solutions, to democratize technology for "Bharat".</li>
+                             <li>**Prolific Builder:** Shipped over **500+ high-converting landing pages** and developed **50+ custom web apps & AI agents** to drive growth for MSMEs.</li>
+                            <li>Pioneering AI-driven business intelligence platforms that have delivered up to **40% operational efficiency gains** for SMEs.</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h3 class="font-bold text-lg text-gray-800">Founder | Multiple Ventures (FMCG, AI, IT, E-Commerce)</h3>
+                        <p class="text-sm text-gray-500 font-medium">Lucknow | 2018–Present</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-600 space-y-1">
+                            <li>Scaled 4 ventures from concept to market, empowering **500K+ retailers** nationwide with growth & branding solutions.</li>
+                             <li>**Key Highlight:** Single-handedly secured major B2B accounts like **Hotel Taj, Hyatt, and Marriott** for a Mother Dairy franchisee by innovatively running Google Ads on a simple business listing without a website.</li>
+                            <li>Launched AI-driven automation that reduced operating costs by 30–40% for partner businesses.</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <h3 class="font-bold text-lg text-gray-800">Production Manager | Amiga Informatics</h3>
+                        <p class="text-sm text-gray-500 font-medium">Delhi | 2014–2021</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-600 space-y-1">
+                            <li>Led IT product delivery for diverse clients with a **95% on-time completion rate**.</li>
+                            <li>Optimized production workflows, resulting in a **15% reduction** in annual operational costs.</li>
+                        </ul>
+                    </div>
+                     <div class="timeline-item pb-4 border-transparent">
+                        <h3 class="font-bold text-lg text-gray-800">Co-Founder | City Fresh Stores</h3>
+                        <p class="text-sm text-gray-500 font-medium">Lucknow | 2017–2022</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-600 space-y-1">
+                            <li>Launched and scaled an e-commerce platform for fresh goods, growing to over **10,000+ monthly active customers**.</li>
+                            <li>Engineered a robust supply chain that cut stock-outs by 35%, boosting customer retention.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Thought Leadership -->
+            <section class="mt-8">
+                <h2 class="section-title"><i class="fas fa-feather-alt"></i> Thought Leadership & Digital Footprint</h2>
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <ul class="list-none space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">**Advocate for Traditional Retail:** Authored widely-read analyses on the impact of Quick Commerce, championing sustainable growth models for India's local retail ecosystem.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">**AI & Marketing Futurist:** Published forward-thinking articles on emerging Digital Marketing trends for 2025, detailing how AI is reshaping the landscape for businesses in Lucknow and beyond.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-700">**Voice for Affordable Growth:** A prominent voice on platforms like Medium, articulating strategies for MSMEs to achieve significant growth through affordable, high-impact digital solutions.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+             <!-- Selected Impact -->
+            <section class="mt-8">
+                <h2 class="section-title"><i class="fas fa-bullseye"></i> Impact & Growth Metrics</h2>
+                <div class="impact-grid">
+                     <div class="impact-card">
+                        <div class="impact-icon" style="background-color: #8b5cf6;">
+                            <i class="fas fa-hand-holding-dollar"></i>
+                        </div>
+                        <p class="impact-title">The ₹89 Revolution</p>
+                        <p class="impact-text">Leading a mission to get millions of India's MSMEs online affordably and effortlessly.</p>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon" style="background-color: #60a5fa;">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <p class="impact-title">500,000+</p>
+                        <p class="impact-text">SMEs & retailers empowered nationwide, dramatically expanding FMCG and D2C footprint.</p>
+                    </div>
+                    <div class="impact-card">
+                         <div class="impact-icon" style="background-color: #34d399;">
+                            <i class="fas fa-arrow-trend-up"></i>
+                        </div>
+                        <p class="impact-title">>15x</p>
+                        <p class="impact-text">Average Return on Ad Spend (ROAS) delivered via high-impact, data-driven sales roadmaps.</p>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon" style="background-color: #f87171;">
+                            <i class="fas fa-gears"></i>
+                        </div>
+                        <p class="impact-title">40% Gains</p>
+                        <p class="impact-text">In operational efficiency for SMEs by implementing AI & No-Code automation.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Education & Certifications -->
+            <section class="mt-8">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education & Certifications</h2>
+                 <div class="space-y-4">
+                    <div>
+                        <h3 class="font-semibold text-gray-800">🎓 IIM Lucknow – Business Intelligence & AI Strategy (Dropout)</h3>
+                    </div>
+                     <div>
+                        <h3 class="font-semibold text-gray-800">🎓 B.Tech – Electronics & Telecommunication, V.I.E.T., Greater Noida (2012)</h3>
+                    </div>
+                     <div>
+                        <h3 class="font-semibold text-gray-800">📜 Certifications: Generative AI (Google), Prompt Engineering (Google), Digital Marketing (Google)</h3>
+                    </div>
+                 </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <h3 class="text-2xl font-bold mb-4">Explore My Digital Hub</h3>
+            <p class="footer-quote">"Innovation is not just about creating something new—it's about creating something that makes a difference."</p>
+            <div class="flex flex-wrap justify-center items-center gap-3 mt-6">
+                <a href="https://simple.bio/sheevumgoel" target="_blank" class="footer-link-card">
+                    <i class="fas fa-user-circle mr-2"></i> All My Links
+                </a>
+                <a href="https://github.com/sheevu" target="_blank" class="footer-link-card">
+                    <i class="fab fa-github mr-2"></i> Explore My Code
+                </a>
+                <a href="https://medium.com/@sheevumgoel" target="_blank" class="footer-link-card">
+                    <i class="fab fa-medium mr-2"></i> Read My Insights
+                </a>
+                <a href="https://linkedin.com/in/sheevumgoel" target="_blank" class="footer-link-card">
+                    <i class="fab fa-linkedin mr-2"></i> Connect on LinkedIn
+                </a>
+                 <a href="https://orcid.org/0009-0007-2719-2814" target="_blank" class="footer-link-card">
+                    <i class="fas fa-flask mr-2"></i> My Research Profile
+                </a>
+                <a href="https://prompt-guide-2025-lucknow.netlify.app/" target="_blank" class="footer-link-card">
+                    <i class="fas fa-lightbulb mr-2"></i> AI Prompt Generator
+                </a>
+                 <a href="https://sudarshan-ai-labs.my.canva.site/daily-newspaper-lucknow-local-business-updates" target="_blank" class="footer-link-card">
+                    <i class="fas fa-newspaper mr-2"></i> Lucknow Business News
+                </a>
+                <a href="https://kirana-qcommerce-impact-india.netlify.app/" target="_blank" class="footer-link-card">
+                    <i class="fas fa-chart-line mr-2"></i> Q-Commerce Analysis
+                </a>
+                 <a href="https://digital-marketing-growth-lucknow.netlify.app/" target="_blank" class="footer-link-card">
+                    <i class="fas fa-rocket mr-2"></i> Lucknow Growth Projects
+                </a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
+
